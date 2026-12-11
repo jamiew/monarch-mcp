@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Interrupting the server right after a client message arrives no longer exits with status 1 and an `anyio.BrokenResourceError` traceback. mcp 2.3 can fail to relay that message while shutting down.
+
 ### Dependencies
 
 - Source installs now pin `monarchmoneycommunity` dev `286a962c`: 1.7.1 plus optional tag, merchant, and statement arguments on its `create_transaction_rule`. This server sends rule mutations itself, so no tool behavior changes. PyPI installs are unchanged.

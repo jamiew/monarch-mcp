@@ -24,7 +24,7 @@ from typing import Any, Literal, ParamSpec, TypeVar
 
 import aiohttp
 import structlog
-from anyio import AsyncFile
+from anyio import AsyncFile, BrokenResourceError
 from dateutil import parser as date_parser
 from dateutil.relativedelta import relativedelta
 from gql import GraphQLRequest, gql
@@ -3835,6 +3835,13 @@ async def main() -> None:
         log.info("interrupted")
     except asyncio.CancelledError:
         if not interrupted:
+            raise
+        log.info("interrupted")
+    except Exception as exc:
+        # mcp 2.3's era replay can read a frame just before the interrupt cancels the server,
+        # then fail to relay it into the closed stream. Only that BrokenResourceError is expected.
+        split = getattr(exc, "split", None)
+        if not interrupted or split is None or split(BrokenResourceError)[1] is not None:
             raise
         log.info("interrupted")
 
