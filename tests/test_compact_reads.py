@@ -95,6 +95,12 @@ async def test_rules_pages_preserve_priority_and_compact_without_mutation(mock_a
     assert response == original
 
 
+async def test_compact_rules_keep_positions_inside_nested_lists(mock_api: AsyncMock) -> None:
+    mock_api.return_value = {"transactionRules": [{"id": "r", "values": [[None, {"unused": None}, False, 0, ""]]}]}
+    result = await server.get_transaction_rules()
+    assert result.rules == [{"id": "r", "values": [[None, {}, False, 0, ""]]}]
+
+
 @pytest.mark.parametrize("arguments", [{"limit": 0}, {"limit": 101}, {"offset": -1}])
 async def test_rules_reject_invalid_paging_before_api(mock_api: AsyncMock, arguments: dict[str, int]) -> None:
     with pytest.raises(ToolError):

@@ -331,17 +331,7 @@ uv run --env-file .env scripts/health_check.py    # live API connectivity check
 
 Integration tests share one fresh login to avoid MFA reuse and login throttling. They never load `.env` themselves or read/write saved sessions.
 
-### CI checks
-
-Run the same checks as CI:
-
-```bash
-uv run python scripts/ci.py
-```
-
-### Releasing
-
-Use `/release` to bump `pyproject.toml`, commit, tag `vX.Y.Z`, push, and create a GitHub release. The [publish workflow](.github/workflows/publish.yml) publishes to PyPI and the MCP Registry through OIDC, setting `server.json` versions from the tag.
+Run `uv run python scripts/ci.py` before submitting a change. The [publish workflow](.github/workflows/publish.yml) releases `vX.Y.Z` tags to PyPI and the MCP Registry.
 
 ### Log analysis
 
